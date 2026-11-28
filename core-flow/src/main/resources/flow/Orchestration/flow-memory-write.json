@@ -1,0 +1,47 @@
+{
+  "id": "@cn.edu.whu/FLOW_MEMORY_WRITE",
+  "name": "FLOW_MEMORY_WRITE",
+  "type": "flow",
+  "title": "记忆写入",
+  "description": "把 context 切块后抽取事实/偏好并写入指定 contextId 的记忆分区",
+  "params": [
+    { "title": "上下文ID", "name": "contextId", "type": "String", "notnull": true },
+    { "title": "切块列表", "name": "chunks", "type": "String", "notnull": true }
+  ],
+  "results": [
+    { "title": "写入结果", "name": "write_result", "type": "String", "notnull": true }
+  ],
+  "nodes": [
+    {
+      "id": "N1",
+      "type": "event",
+      "title": "事实与偏好抽取",
+      "reference": "FLOW_CODE_FACT_EXTRACT",
+      "params": [
+        { "title": "上下文ID", "name": "contextId", "type": "String", "notnull": true },
+        { "title": "切块列表", "name": "chunks", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "抽取结果", "name": "facts", "type": "String", "notnull": true }
+      ]
+    },
+    {
+      "id": "N2",
+      "type": "event",
+      "title": "写入记忆",
+      "reference": "FLOW_CODE_MEMORY_WRITE",
+      "params": [
+        { "title": "上下文ID", "name": "contextId", "type": "String", "notnull": true },
+        { "title": "抽取结果", "name": "facts", "type": "String", "notnull": true }
+      ],
+      "results": [
+        { "title": "写入结果", "name": "write_result", "type": "String", "notnull": true }
+      ]
+    }
+  ],
+  "routes": [
+    { "source": "start", "target": "N1", "condition": "true" },
+    { "source": "N1", "target": "N2", "condition": "true" },
+    { "source": "N2", "target": "end", "condition": "true" }
+  ]
+}
