@@ -79,10 +79,9 @@ cd core-test
 mvn dependency:build-classpath -Dmdep.outputFile=cp.txt -Dmdep.includeScope=test -q
 
 # 3. 启动（内嵌 MariaDB + Tomcat 39910）
+#    LLM 配置已内置默认值（uniapi + qwen3.5-plus），直接启动即可跑通，无需额外传参；
+#    如需换 key/模型，用 -Dllm.base.url / -Dllm.api.key / -Dllm.model 覆盖。
 java -cp "target\test-classes;target\classes;<cp.txt 内容>" \
-  -Dllm.base.url=https://uniapi.thingo.com.cn/v1 \
-  -Dllm.api.key=<你的key> \
-  -Dllm.model=qwen3.5-plus \
   com.horsecoder.common.whuTalent.core.test.starter.AppTestStarter
 ```
 

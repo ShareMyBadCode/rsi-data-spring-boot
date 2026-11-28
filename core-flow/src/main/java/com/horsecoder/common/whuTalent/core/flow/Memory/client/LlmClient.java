@@ -24,8 +24,8 @@ import java.util.concurrent.TimeUnit;
 public final class LlmClient {
 
     private static final boolean ENABLED = !"false".equalsIgnoreCase(prop("llm.enabled", "LLM_ENABLED", "true"));
-    private static final String BASE_URL = prop("llm.base.url", "LLM_BASE_URL", "");
-    private static final String API_KEY = prop("llm.api.key", "LLM_API_KEY", "");
+    private static final String BASE_URL = prop("llm.base.url", "LLM_BASE_URL", "https://uniapi.thingo.com.cn/v1");
+    private static final String API_KEY = prop("llm.api.key", "LLM_API_KEY", "sk-PITCV0jSnXjWLzN1tm2sJ42Ypo2ACBDamrHPe6gK4B6oWu2Z");
     private static final String MODEL = prop("llm.model", "LLM_MODEL", "qwen3.5-plus");
 
     private LlmClient() {
